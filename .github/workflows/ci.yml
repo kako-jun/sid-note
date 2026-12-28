@@ -7,7 +7,7 @@ on:
     branches:
       - main
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -16,7 +16,34 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install wasm-pack
+        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+      # sid-note は sid-fret の WASM パッケージ（file:../sid-fret/pkg）に依存するため、
+      # 本番ビルド（scripts/cloudflare-build.sh）と同じく sibling に用意して先にビルドする
+      - name: Clone sid-fret (sibling)
+        run: git clone --depth 1 --branch "$(cat sid-fret.ref)" https://github.com/kako-jun/sid-fret.git ../sid-fret
+      - name: Run sid-fret Rust tests
+        run: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          cd ../sid-fret
+          cargo test
+      - name: Build sid-fret WASM package
+        run: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          cd ../sid-fret
+          npm run build:wasm
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
       - name: Run tests
-        run: npm test -- --passWithNoTests
+        run: npm test
+      - name: Build
+        run: npm run build

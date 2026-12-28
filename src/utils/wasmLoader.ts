@@ -40,15 +40,46 @@ import initWasm, {
 } from "sid-fret";
 
 let initialized = false;
+let initPromise: Promise<void> | null = null;
 
-export async function initSidFret(): Promise<void> {
-  if (initialized) return;
-  await initWasm();
-  initialized = true;
+export function initSidFret(): Promise<void> {
+  if (initialized) return Promise.resolve();
+  // 初期化が並行して走らないよう、進行中の Promise を共有する。
+  // 失敗時は次回呼び出しで再試行できるよう、Promise を破棄する。
+  if (!initPromise) {
+    initPromise = initWasm()
+      .then(() => {
+        initialized = true;
+      })
+      .catch((err) => {
+        initPromise = null;
+        throw err;
+      });
+  }
+  return initPromise;
 }
 
 export function isSidFretReady(): boolean {
   return initialized;
+}
+
+/**
+ * コードポジション（sid-fret の `Position` 構造体のシリアライズ形）。
+ * wasm 側の戻り値は `any` 宣言のため、境界であるここで型を付ける。
+ */
+export interface ChordPosition {
+  string: number;
+  fret: number;
+  pitch: string;
+  interval: string;
+}
+
+export function getChordPositions(chord: string): ChordPosition[] {
+  return get_chord_positions(chord) as ChordPosition[];
+}
+
+export function getChordPositionsWithTuning(chord: string, tuningName: string): ChordPosition[] {
+  return get_chord_positions_with_tuning(chord, tuningName) as ChordPosition[];
 }
 
 // Re-export all functions
@@ -61,8 +92,7 @@ export {
   get_root_note as getRootNote,
   value_text as valueText,
   // chord
-  get_chord_positions as getChordPositions,
-  get_chord_positions_with_tuning as getChordPositionsWithTuning,
+  // getChordPositions / getChordPositionsWithTuning は型付きラッパーを上で定義する
   get_interval as getInterval,
   get_chord_name_aliases as getChordNameAliases,
   // scale

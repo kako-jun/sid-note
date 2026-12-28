@@ -5,23 +5,6 @@ import yaml from "js-yaml";
 import fs from "fs/promises";
 import path from "path";
 
-// export function loadTrackFromYaml(path: string): TrackType {
-//   const fs = require("fs");
-//   const file = fs.readFileSync(path, "utf8");
-//   return yaml.load(file) as TrackType;
-// }
-
-export async function loadTrackFromYamlFile(file: File): Promise<TrackType> {
-  const text = await file.text();
-  const raw = yaml.load(text);
-  const camel = toCamelCaseKeysDeep(raw);
-  const parsed = TrackSchema.safeParse(camel);
-  if (!parsed.success) {
-    throw new Error("Invalid track yaml: " + JSON.stringify(parsed.error.issues, null, 2));
-  }
-  return parsed.data;
-}
-
 export async function loadTrackFromYamlUrl(url: string): Promise<TrackType | null> {
   // サーバー側ならファイルシステムから直接読む
   // urlは"/track/track_11.yaml"のような形式を想定
@@ -30,7 +13,8 @@ export async function loadTrackFromYamlUrl(url: string): Promise<TrackType | nul
   try {
     text = await fs.readFile(filePath, "utf8");
   } catch (err) {
-    if (err instanceof Error && (err as NodeJS.ErrnoException).code === "ENOENT") {
+    // instanceof Error は実行環境（jest の realm 等）で失敗しうるため、code だけで判定する
+    if ((err as NodeJS.ErrnoException | null)?.code === "ENOENT") {
       return null;
     }
 

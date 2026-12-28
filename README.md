@@ -8,17 +8,23 @@ A bass guitar fingering viewer that shows lines more concretely than TAB.
 - Music theory integration
 - Multiple fingering candidates
 - Circle of fifths / harmony views
-- Rust/WASM migration in progress
+- Music theory powered by Rust/WASM (`sid-fret`)
 
 ## Local development
 
-`sid-note` depends on sibling repo `sid-fret`.
+`sid-note` depends on sibling repo `sid-fret` (its WASM package is referenced
+as `file:../sid-fret/pkg`, so the package must be built before `npm ci`).
+Building the package requires a Rust toolchain and `wasm-pack`
+(see `docs/platforms.md` for installation).
 
 ```bash
 git clone git@github.com:kako-jun/sid-note.git
 git clone git@github.com:kako-jun/sid-fret.git
 
-cd sid-note
+cd sid-fret
+npm run build:wasm
+
+cd ../sid-note
 npm ci
 npm run dev
 ```
@@ -26,9 +32,13 @@ npm run dev
 ## Tests
 
 ```bash
+npm run lint
+npm run typecheck
 npm test
-cd rust-music && cargo test
 ```
+
+The Rust side lives in the `sid-fret` repo; run its tests there
+(`cd ../sid-fret && cargo test`).
 
 ## Cloudflare Pages build
 
