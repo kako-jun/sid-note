@@ -44,9 +44,11 @@ Rust 製音楽理論ライブラリは `sid-fret` として独立リポジトリ
 sid-note 本体は `file:../sid-fret/pkg` でその WASM パッケージに依存している。
 
 **残りの手順:**
-1. WASM ビルドの CI/CD を構築（GitHub Actions）
-2. `kordweb` のように npm レジストリに公開
-3. sid-note 本体の依存を npm レジストリ版に切り替える
+1. `kordweb` のように npm レジストリに公開
+2. sid-note 本体の依存を npm レジストリ版に切り替える
+
+（WASM ビルドの CI/CD は構築済み: sid-fret 側の CI と、sid-note 側 CI の
+WASM ビルド＋cargo test ステップが稼働している）
 
 **意義:**
 - ベースやギターの音楽理論アプリを作る他の開発者が利用できる
