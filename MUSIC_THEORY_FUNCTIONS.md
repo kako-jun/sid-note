@@ -1,5 +1,9 @@
 # 音楽理論機能の完全リスト（TypeScript → Rust移植用）
 
+> 移植は完了し、各関数は `sid-fret`（Rust/WASM）側に移っている。本文のファイル名は
+> 移植元の TypeScript ファイルを指す記録として残す。現行の呼び出しは
+> `src/utils/wasmLoader.ts` を参照。
+
 ## 1. noteUtil.ts（音高・五線譜関連）
 - [ ] `getLine(pitch: string): number | null` - 五線譜のライン番号を取得（E1〜G4）
 - [ ] `getKeyPosition(scale: string): { circle: string; index: number }` - 五度圏での位置を取得
@@ -35,7 +39,7 @@
 - [ ] `isChromaticNote(note, nextNote): boolean` - 半音進行の判定
 - [ ] `getAbsolutePitchIndex(pitch: string): number | null` - 絶対的な半音インデックス
 
-## 6. chordNameAlias.ts（コード名の別表記）
+## 6. chordNameAlias.ts（コード名の別表記。現行は sid-fret の `utils/chord_alias.rs`）
 - [ ] `getChordNameAliases(chord: string): string[]` - コード名の別表記を取得
 
 ---

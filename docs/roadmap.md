@@ -2,28 +2,25 @@
 
 ## 現在の状態
 
-Phase 3 完了（2025-11-16 時点）。
+Phase 4 完了（2026-12-28 時点）。音楽理論の計算は `sid-fret`（Rust/WASM）で
+動作し、Cloudflare Pages で公開中。
 
 | フェーズ | 内容 | 状態 |
 |---------|------|------|
 | Phase 1 | Rust プロジェクト基盤構築 | 完了 |
 | Phase 2 | 音楽理論 26 関数を Rust に移植 | 完了 |
-| Phase 3 | TypeScript テスト 34 個・Rust テスト 21 個の作成とデグレチェック | 完了 |
-| Phase 4 | WASM 統合（Next.js から Rust 関数を呼び出す） | 保留中 |
+| Phase 3 | テスト作成とデグレチェック | 完了 |
+| Phase 4 | WASM 統合（Next.js から Rust 関数を呼び出す） | 完了 |
 | Phase 5 | WASM バンドルサイズ最適化・並列処理 | 未着手 |
-| Phase 6 | 音楽理論ライブラリの独立 npm パッケージ化 | 未着手 |
+| Phase 6 | 音楽理論ライブラリの独立 npm パッケージ化 | 分離済み（sid-fret）。npm 公開は未着手 |
 
 ---
 
-## Phase 4: WASM 統合
+## Phase 4: WASM 統合（完了）
 
-**優先度: 高**
-
-1. `wasm-pack` でビルドして `pkg/` ディレクトリを生成する
-2. `src/lib/wasm-init.ts` を作成して初期化処理を一元管理する
-3. まず `Keyboard.tsx` など 1 コンポーネントで試験統合する
-4. TypeScript 実装から段階的に置き換えていく
-5. 置き換え前後でパフォーマンス測定を行う
+1. `wasm-pack` でビルドした `pkg/` を `file:../sid-fret/pkg` として参照する
+2. 初期化は `src/utils/wasmLoader.ts` と `src/components/providers/WasmProvider.tsx` が担う
+3. TypeScript 実装の音楽理論ユーティリティは WASM 呼び出しに置き換え済み
 
 ---
 
