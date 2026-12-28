@@ -32,12 +32,11 @@ sid-note はこの溝を埋めるために作られた。**「ベースの運指
 ## アーキテクチャの方針
 
 - UI は Next.js / React で構成する
-- 音楽理論の計算ロジックは TypeScript で実装済み。将来的に Rust/WASM へ移行して高速化する
+- 音楽理論の計算ロジックは Rust 製ライブラリ `sid-fret` を WASM 化して使う
 - データはトラック単位の YAML ファイルで管理する（Zod でスキーマ検証）
-- Cloudflare Pages または Docker でホスティングできる
+- Cloudflare Pages でホスティングする
 
 ## 現在の状態
 
-Phase 3（TypeScript 実装 + Rust への移植 + テスト）まで完了。
-Phase 4（WASM 統合）は保留中。
-TypeScript 実装で動作するアプリとして公開済み。
+WASM 統合まで完了し、音楽理論の計算は sid-fret（Rust/WASM）で動作している。
+Cloudflare Pages で公開済み。

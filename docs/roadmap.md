@@ -43,13 +43,13 @@ Phase 3 完了（2025-11-16 時点）。
 
 ## npm パッケージとしての切り出し
 
-Rust 製音楽理論ライブラリ（`rust-music/`）を独立した npm パッケージとして公開する。
+Rust 製音楽理論ライブラリは `sid-fret` として独立リポジトリに分離済みで、
+sid-note 本体は `file:../sid-fret/pkg` でその WASM パッケージに依存している。
 
-**想定する手順:**
-1. `git subtree split` で `rust-music/` を独立リポジトリに分離
-2. WASM ビルドの CI/CD を構築（GitHub Actions）
-3. `kordweb` のように npm レジストリに公開
-4. sid-note 本体はこのパッケージに依存する形に変更
+**残りの手順:**
+1. WASM ビルドの CI/CD を構築（GitHub Actions）
+2. `kordweb` のように npm レジストリに公開
+3. sid-note 本体の依存を npm レジストリ版に切り替える
 
 **意義:**
 - ベースやギターの音楽理論アプリを作る他の開発者が利用できる

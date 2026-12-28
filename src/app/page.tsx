@@ -29,10 +29,6 @@ export default async function Home() {
       >
         <Image src="/how_to_use_it.png" alt="How to use it" width={140} height={20} />
       </section>
-      <div>
-        <p>。</p>
-      </div>
-
       <Footer />
     </CenteredPage>
   );
