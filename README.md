@@ -1,11 +1,20 @@
 # sid-note
 
+[![CI](https://github.com/kako-jun/sid-note/actions/workflows/ci.yml/badge.svg)](https://github.com/kako-jun/sid-note/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-f0208dbb&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-f0208dbb&format=image" alt="Welcome" align="middle"></a>
 </p>
 
+<p>
+  <a href="https://idle-agent-hub.llll-ll.com/"><img src="https://idle-agent-hub.llll-ll.com/badge/orange.webp" width="160" alt="Help me out! (idle-agent-hub)"></a>
+</p>
+
 A bass guitar fingering viewer that shows lines more concretely than TAB.
+
+https://sid-note.llll-ll.com
 
 ## Features
 
@@ -78,6 +87,28 @@ Optional comparison site:
 If you want to pin another `sid-fret` revision, change `sid-fret.ref` or set
 `SID_FRET_REF` in Cloudflare Pages environment variables.
 
+## Documentation
+
+- [Overview](docs/overview.md)
+- [Features](docs/features.md)
+- [User guide](docs/user-guide.md)
+- [Platforms](docs/platforms.md)
+- [Roadmap](docs/roadmap.md)
+- [Design system](DESIGN.md)
+
+## Contributing
+
+Issues and pull requests are welcome. Contributions are accepted under the MIT License.
+
+## Author
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
+
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
+
+Third-party materials (code, fonts, images, data) remain under their own licenses.
