@@ -1,5 +1,10 @@
 # sid-note
 
+<p>
+  <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-f0208dbb&format=image&theme=github" alt="Visitors" align="middle"></a>
+  <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-f0208dbb&format=image" alt="Welcome" align="middle"></a>
+</p>
+
 A bass guitar fingering viewer that shows lines more concretely than TAB.
 
 ## Features
